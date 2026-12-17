@@ -1,0 +1,18 @@
+openapi: 3.0.3
+info:
+  title: Team Task Tracker — Edit UI (BL-06)
+  version: 0.1.0
+  description: >
+    No new HTTP contract. UI consumes PUT /api/tasks/{task_id} from BL-05.
+paths:
+  /tasks/{task_id}:
+    get:
+      summary: HTML detail/edit page
+      parameters:
+        - in: path
+          name: task_id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Detail page HTML (editable after implement)

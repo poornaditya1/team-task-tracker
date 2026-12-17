@@ -1,82 +1,71 @@
-# Product Backlog — Team Task Tracker
+# Backlog overview — Team Task Tracker
 
-Maintained backlog for the Spec Kit workshop demo. Each backlog item becomes a
-Spec Kit feature folder when work starts (`/speckit-specify` → plan → tasks →
-implement → converge).
+High-level view of all stories. **Details live one file per story** in
+[`backlog/`](./backlog/). Spec Kit feature folders sit beside this file under
+`specs/00N-.../`.
 
-**Convention**
+## Status summary
 
-| Status | Meaning | Spec Kit artifacts |
+| Status | Count | Meaning |
 |---|---|---|
-| `done` | Delivered in the half-built app | Full folder under `specs/00N-.../` |
-| `open` | Not started / not specified yet | Listed here only until specified |
+| done | 5 | Full Spec Kit folder + shipped in the half-built app |
+| in progress | 1 | Feature folder exists; artifacts ready; code not finished |
+| open | 4 | Story MD only — start with `/speckit-specify` |
 
----
+## All items
 
-## Backlog (10 items)
-
-| ID | Item | Status | Spec folder | Priority |
+| ID | Story | Status | Story file | Feature folder |
 |---|---|---|---|---|
-| BL-01 | Project foundation (app shell, deps, health) | **done** | [`001-project-foundation`](./001-project-foundation/) | P0 |
-| BL-02 | View shared task board | **done** | [`002-view-task-board`](./002-view-task-board/) | P1 |
-| BL-03 | Create task (validated) | **done** | [`003-create-task`](./003-create-task/) | P1 |
-| BL-04 | First-run seed data & persistence | **done** | [`004-seed-and-persist`](./004-seed-and-persist/) | P1 |
-| BL-05 | Retrieve & update task via API | **done** | [`005-task-retrieve-update-api`](./005-task-retrieve-update-api/) | P1 |
-| BL-06 | Edit task details in the UI | **open** | — (start with `/speckit-specify`) | P2 |
-| BL-07 | Filter board by status, assignee, priority (UI) | **open** | — | P2 |
-| BL-08 | Distinct empty states for board vs filters | **open** | — | P2 |
-| BL-09 | Search tasks by title/description | **open** | — | P3 |
-| BL-10 | Export tasks to CSV | **open** | — | P3 |
+| BL-01 | Project foundation | done | [backlog/BL-01-…](./backlog/BL-01-project-foundation.md) | [001-project-foundation](./001-project-foundation/) |
+| BL-02 | View task board | done | [backlog/BL-02-…](./backlog/BL-02-view-task-board.md) | [002-view-task-board](./002-view-task-board/) |
+| BL-03 | Create task | done | [backlog/BL-03-…](./backlog/BL-03-create-task.md) | [003-create-task](./003-create-task/) |
+| BL-04 | Seed & persist | done | [backlog/BL-04-…](./backlog/BL-04-seed-and-persist.md) | [004-seed-and-persist](./004-seed-and-persist/) |
+| BL-05 | Retrieve & update API | done | [backlog/BL-05-…](./backlog/BL-05-task-retrieve-update-api.md) | [005-task-retrieve-update-api](./005-task-retrieve-update-api/) |
+| BL-06 | Edit task UI | **in progress** | [backlog/BL-06-…](./backlog/BL-06-edit-task-ui.md) | [006-edit-task-ui](./006-edit-task-ui/) |
+| BL-07 | Filter board UI | open | [backlog/BL-07-…](./backlog/BL-07-filter-board-ui.md) | — |
+| BL-08 | Distinct empty states | open | [backlog/BL-08-…](./backlog/BL-08-distinct-empty-states.md) | — |
+| BL-09 | Search tasks | open | [backlog/BL-09-…](./backlog/BL-09-search-tasks.md) | — |
+| BL-10 | Export CSV | open | [backlog/BL-10-…](./backlog/BL-10-export-csv.md) | — |
 
-### Summary
+## Layout
 
-- **Completed:** 5 / 10 (`BL-01` … `BL-05`)
-- **Open:** 5 / 10 (`BL-06` … `BL-10`)
-- **Active demo focus:** pick an open item (usually `BL-06`) and run Spec Kit commands to create its feature folder.
+```text
+specs/
+├── BACKLOG.md                          ← this overview
+├── backlog/                            ← one MD per story
+│   ├── README.md
+│   └── BL-01-….md … BL-10-….md
+├── 001-project-foundation/             ← done (full Spec Kit set)
+├── 002-view-task-board/                ← done
+├── 003-create-task/                    ← done
+├── 004-seed-and-persist/               ← done
+├── 005-task-retrieve-update-api/       ← done
+└── 006-edit-task-ui/                   ← in progress (spec/plan/tasks ready; implement open)
+```
 
----
+## Demo focus
 
-## Open item briefs (for `/speckit-specify`)
+1. Show this overview, then open a story file under `backlog/`.
+2. For a **done** item, open its `00N-.../` folder (`spec.md` → `plan.md` → `tasks.md`).
+3. For **BL-06 in progress**, show artifacts exist but the UI form is still disabled — run `/speckit-implement`.
+4. For an **open** item (BL-07+), run `/speckit-specify` pointing at its `backlog/BL-0N-….md` file.
 
-### BL-06 — Edit task details in the UI
-Users open a task and edit title, description, assignee, priority, and status
-through a working form. API update already exists (`BL-05`); this item is the UI.
+### Continue BL-06 (ongoing)
 
-### BL-07 — Filter board UI
-Expose status / assignee / priority filters on the board with clear controls and
-a clear-filters action. API query params already partially support this.
+```text
+/speckit-implement
+Implement unchecked tasks in specs/006-edit-task-ui/tasks.md.
+Wire the detail form to PUT /api/tasks/{id}. Run pytest -q.
+Do not start BL-07+.
+```
 
-### BL-08 — Distinct empty states
-When the board has no tasks vs when filters match nothing, show different copy
-and actions (e.g. “create first task” vs “clear filters”).
-
-### BL-09 — Search tasks
-Add a text search over title and description, combinable with existing filters.
-
-### BL-10 — Export CSV
-Allow downloading the current (optionally filtered) task list as CSV. No cloud
-integrations; local download only.
-
----
-
-## How to pull the next backlog item into Spec Kit
-
-In Cursor Agent chat (one command per turn):
+### Start next open item (example BL-07)
 
 ```text
 /speckit-specify
-Start backlog item BL-06 from specs/BACKLOG.md.
-
-Build Edit Task Details UI for Team Task Tracker.
-Users must open a task and edit title, description, assignee, priority, and status.
-Reuse the existing PUT /api/tasks/{id} behavior from BL-05.
-No authentication, no delete, no new external services.
-
-Write user stories, requirements, and acceptance criteria only (no tech stack).
+Start backlog item BL-07 from specs/backlog/BL-07-filter-board-ui.md.
+Describe user needs and acceptance criteria only (no tech stack).
 ```
 
-Then continue: `/speckit-clarify` → `/speckit-plan` → `/speckit-checklist` →
-`/speckit-tasks` → `/speckit-analyze` → `/speckit-implement` → `/speckit-converge`.
-
-After the feature folder exists, update this backlog table: set Status to `done`
-and link the new `specs/00N-.../` folder.
+After a feature ships, set its story file status to `done`, link the folder here,
+and keep this overview in sync.

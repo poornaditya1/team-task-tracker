@@ -76,10 +76,10 @@ def board(
             "filters_active": filters_active,
             # Workshop note: filter UI and edit UX are intentionally incomplete.
             "workshop_open_items": [
-                "BL-06 Edit task details UI",
-                "BL-07 Filter board UI",
-                "BL-08 Distinct empty states",
-                "BL-09 Search · BL-10 CSV export",
+                "BL-06 Edit task UI (in progress — run /speckit-implement)",
+                "BL-07 Filter board UI (open)",
+                "BL-08 Distinct empty states (open)",
+                "BL-09 Search · BL-10 CSV export (open)",
             ],
         },
     )
