@@ -9,6 +9,7 @@ for completed work, and one **in-progress** feature ready for `/speckit-implemen
 |---|---|
 | [`specs/BACKLOG.md`](./specs/BACKLOG.md) | **Overview** of all 10 items |
 | [`specs/backlog/`](./specs/backlog/) | **One MD per story** (BL-01 … BL-10) |
+| [`specs/SPECKIT-GUIDE.md`](./specs/SPECKIT-GUIDE.md) | **What each Spec Kit command does / when to use it** |
 | `specs/001-…` … `005-…` | **Done** — full Spec Kit artifact folders |
 | `specs/006-edit-task-ui/` | **In progress** — spec/plan/tasks ready; code open |
 
@@ -54,6 +55,8 @@ uvicorn app.main:app --reload --port 8000
 ---
 
 ## Spec Kit commands that update specs / backlog
+
+Full guide: [`specs/SPECKIT-GUIDE.md`](./specs/SPECKIT-GUIDE.md)
 
 | Command | Updates | Use when |
 |---|---|---|

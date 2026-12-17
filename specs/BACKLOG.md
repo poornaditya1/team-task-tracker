@@ -4,6 +4,9 @@ High-level view of all stories. **Details live one file per story** in
 [`backlog/`](./backlog/). Spec Kit feature folders sit beside this file under
 `specs/00N-.../`.
 
+**Command guide:** [`SPECKIT-GUIDE.md`](./SPECKIT-GUIDE.md) — what each
+`/speckit-*` command does and when to use it.
+
 ## Status summary
 
 | Status | Count | Meaning |
@@ -32,6 +35,7 @@ High-level view of all stories. **Details live one file per story** in
 ```text
 specs/
 ├── BACKLOG.md                          ← this overview
+├── SPECKIT-GUIDE.md                    ← Spec Kit commands: what / when
 ├── backlog/                            ← one MD per story
 │   ├── README.md
 │   └── BL-01-….md … BL-10-….md
