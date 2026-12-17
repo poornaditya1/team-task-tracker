@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Board · Team Task Tracker{% endblock %}
+{% block content %}
+<section class="panel workshop-banner" aria-label="Workshop progress">
+  <h2>Workshop state</h2>
+  <p>Completed: list, create, seed, API filters. Still open:</p>
+  <ul>
+    {% for item in workshop_open_items %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="layout">
+  <section class="panel" aria-labelledby="create-heading">
+    <h2 id="create-heading">Create task</h2>
+    <form id="create-form" class="stack">
+      <label>
+        Title
+        <input name="title" required maxlength="200" placeholder="What needs to be done?">
+      </label>
+      <label>
+        Description
+        <textarea name="description" rows="3" placeholder="Optional details"></textarea>
+      </label>
+      <label>
+        Assignee
+        <select name="assignee" required>
+          {% for member in members %}
+          <option value="{{ member.name }}">{{ member.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <div class="row">
+        <label>
+          Priority
+          <select name="priority" required>
+            {% for value, label in priority_labels.items() %}
+            <option value="{{ value }}" {% if value == "medium" %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          Status
+          <select name="status" required>
+            {% for value, label in status_labels.items() %}
+            <option value="{{ value }}" {% if value == "todo" %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+      <button type="submit">Create task</button>
+      <p id="create-error" class="error" hidden></p>
+      <p class="muted">T021 open: field-level error presentation still basic.</p>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="board-heading">
+    <div class="row between">
+      <h2 id="board-heading">Board</h2>
+      <p class="muted">API filters work; UI controls are partial (T031–T032).</p>
+    </div>
+
+    <form id="filter-form" class="filters" method="get" action="/">
+      <label>
+        Status
+        <select name="status">
+          <option value="">All</option>
+          {% for value, label in status_labels.items() %}
+          <option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        Assignee
+        <select name="assignee">
+          <option value="">All</option>
+          {% for member in members %}
+          <option value="{{ member.name }}" {% if filters.assignee == member.name %}selected{% endif %}>{{ member.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        Priority
+        <select name="priority">
+          <option value="">All</option>
+          {% for value, label in priority_labels.items() %}
+          <option value="{{ value }}" {% if filters.priority == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button type="submit">Apply</button>
+      <!-- TODO T031: clearer clear-filters control -->
+    </form>
+
+    {% if tasks %}
+    <table class="task-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Assignee</th>
+          <th>Priority</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for task in tasks %}
+        <tr>
+          <td>
+            {# T027: linking exists but detail edit UX incomplete #}
+            <a href="/tasks/{{ task.id }}">{{ task.title }}</a>
+          </td>
+          <td>{{ task.assignee }}</td>
+          <td><span class="pill priority-{{ task.priority }}">{{ priority_labels[task.priority] }}</span></td>
+          <td><span class="pill status-{{ task.status }}">{{ status_labels[task.status] }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty" role="status">
+      {% if filters_active %}
+      <p><strong>No tasks match these filters.</strong></p>
+      <p class="muted">T032: differentiate copy/actions further during implement.</p>
+      {% else %}
+      <p><strong>No tasks yet.</strong></p>
+      <p class="muted">Create the first task to populate the board.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}

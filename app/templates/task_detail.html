@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ task.title }} · Team Task Tracker{% endblock %}
+{% block content %}
+<section class="panel">
+  <p><a href="/">&larr; Back to board</a></p>
+  <h2>{{ task.title }}</h2>
+  <p class="muted">Task #{{ task.id }} · Created {{ task.created_at }} · Updated {{ task.updated_at }}</p>
+
+  <dl class="detail-grid">
+    <div>
+      <dt>Assignee</dt>
+      <dd>{{ task.assignee }}</dd>
+    </div>
+    <div>
+      <dt>Priority</dt>
+      <dd>{{ priority_labels[task.priority] }}</dd>
+    </div>
+    <div>
+      <dt>Status</dt>
+      <dd>{{ status_labels[task.status] }}</dd>
+    </div>
+  </dl>
+
+  <h3>Description</h3>
+  <p>{{ task.description or "No description provided." }}</p>
+
+  <div class="workshop-banner">
+    <h3>Open workshop work (T025–T027)</h3>
+    <p>
+      Edit form wiring is intentionally incomplete. API update exists at
+      <code>PUT /api/tasks/{{ task.id }}</code>. Use
+      <code>/speckit-implement</code> to finish the editable form and status controls.
+    </p>
+    {% if not edit_ready %}
+    <form class="stack" aria-disabled="true">
+      <label>
+        Title
+        <input value="{{ task.title }}" disabled>
+      </label>
+      <label>
+        Description
+        <textarea rows="3" disabled>{{ task.description }}</textarea>
+      </label>
+      <label>
+        Assignee
+        <select disabled>
+          {% for member in members %}
+          <option {% if member.name == task.assignee %}selected{% endif %}>{{ member.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button type="button" disabled>Save changes (not wired yet)</button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
