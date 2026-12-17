@@ -49,27 +49,44 @@ Important execution rules:
 
 Follow the existing repository conventions.
 
+**Important:** Application code is **not** inside `.specify/`.
+`.specify/` is Spec Kit scaffolding only (templates, scripts, constitution).
+`app/`, `tests/`, `specs/`, `data/`, and `.venv/` live at the **repository root**.
+
 The expected structure is:
 
-    AGENTS.md
-    BACKLOG.md
-    backlog/
-        BL-01-example.md
-        BL-02-example.md
-    .specify/
-        memory/
-            constitution.md
-        feature.json
-    specs/
-        001-example-feature/
-            spec.md
-            plan.md
-            tasks.md
-            ...
+```text
+team-task-tracker/                 # repo root
+├── AGENTS.md
+├── README.md
+├── SPEC_KIT_GUIDE.md              # high-level SDD guide (repo root)
+├── requirements.txt
+├── pytest.ini
+│
+├── app/                           # APPLICATION CODE (root)
+├── tests/                         # TESTS (root)
+├── data/                          # LOCAL DB (root, gitignored)
+├── .venv/                         # VIRTUALENV (root, gitignored)
+│
+├── specs/                         # PRODUCT SPECS + BACKLOG (root)
+│   ├── BACKLOG.md
+│   ├── SPECKIT-GUIDE.md
+│   ├── backlog/                   # one MD per story
+│   └── 00N-feature-name/          # Spec Kit feature artifacts
+│
+├── .specify/                      # SPEC KIT TOOLING ONLY (not the app)
+│   ├── memory/constitution.md
+│   ├── templates/
+│   ├── scripts/
+│   └── feature.json               # local pointer (gitignored)
+│
+└── .cursor/skills/                # Cursor Spec Kit skills
+```
 
 Feature directories should use the numbering and naming convention already established by the repository.
 
 Do not create duplicate backlog IDs or feature directories.
+Do not move `app/`, `tests/`, `data/`, or `.venv/` under `.specify/`.
 
 ## 5. Identify the Active Feature
 

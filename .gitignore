@@ -1,3 +1,4 @@
+# Local Python environment (repo root — never under .specify/)
 .venv/
 __pycache__/
 *.py[cod]
@@ -5,8 +6,12 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# Local app data / SQLite (repo root — never under .specify/)
 data/
 *.db
+
+# Secrets / editor noise
 .DS_Store
 .env
 .idea/

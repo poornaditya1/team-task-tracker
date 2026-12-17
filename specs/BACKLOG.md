@@ -33,18 +33,21 @@ High-level view of all stories. **Details live one file per story** in
 ## Layout
 
 ```text
-specs/
-├── BACKLOG.md                          ← this overview
-├── SPECKIT-GUIDE.md                    ← Spec Kit commands: what / when
-├── backlog/                            ← one MD per story
-│   ├── README.md
-│   └── BL-01-….md … BL-10-….md
-├── 001-project-foundation/             ← done (full Spec Kit set)
-├── 002-view-task-board/                ← done
-├── 003-create-task/                    ← done
-├── 004-seed-and-persist/               ← done
-├── 005-task-retrieve-update-api/       ← done
-└── 006-edit-task-ui/                   ← in progress (spec/plan/tasks ready; implement open)
+team-task-tracker/                      # repo root
+├── app/  tests/  data/  .venv/         # app + local runtime (NOT under .specify)
+├── .specify/                           # Spec Kit tooling only
+└── specs/
+    ├── BACKLOG.md                      ← this overview
+    ├── SPECKIT-GUIDE.md                ← Spec Kit commands: what / when
+    ├── backlog/                        ← one MD per story
+    │   ├── README.md
+    │   └── BL-01-….md … BL-10-….md
+    ├── 001-project-foundation/         ← done (full Spec Kit set)
+    ├── 002-view-task-board/            ← done
+    ├── 003-create-task/                ← done
+    ├── 004-seed-and-persist/           ← done
+    ├── 005-task-retrieve-update-api/   ← done
+    └── 006-edit-task-ui/               ← in progress (implement open)
 ```
 
 ## Demo focus

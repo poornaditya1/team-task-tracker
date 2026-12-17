@@ -19,19 +19,40 @@ for completed work, and one **in-progress** feature ready for `/speckit-implemen
 | in progress | 1 | BL-06 Edit task UI |
 | open | 4 | BL-07 … BL-10 |
 
+### Full repo layout (what lives where)
+
 ```text
-specs/
-├── BACKLOG.md
-├── backlog/
-│   ├── README.md
-│   └── BL-01-….md … BL-10-….md
-├── 001-project-foundation/          # done
-├── 002-view-task-board/             # done
-├── 003-create-task/                 # done
-├── 004-seed-and-persist/            # done
-├── 005-task-retrieve-update-api/    # done
-└── 006-edit-task-ui/                # in progress
+team-task-tracker/                 # REPO ROOT
+├── app/                           # FastAPI application  ← NOT under .specify
+├── tests/                         # pytest suite
+├── data/                          # SQLite DB (gitignored)
+├── .venv/                         # Python venv (gitignored)
+├── requirements.txt
+├── pytest.ini
+├── README.md
+├── AGENTS.md
+├── SPEC_KIT_GUIDE.md
+│
+├── specs/                         # backlog + feature specs
+│   ├── BACKLOG.md
+│   ├── SPECKIT-GUIDE.md
+│   ├── backlog/                   # one MD per story
+│   ├── 001-… through 005-…        # done features
+│   └── 006-edit-task-ui/          # in progress
+│
+├── .specify/                      # Spec Kit tooling ONLY
+│   ├── memory/constitution.md
+│   ├── templates/
+│   └── scripts/
+│
+└── .cursor/skills/                # /speckit-* skills for Cursor
 ```
+
+| Path | Role | In git? |
+|---|---|---|
+| `app/`, `tests/`, `specs/` | Source + specs | yes |
+| `.specify/` | Spec Kit scaffolding (not the app) | yes (except local `feature.json`) |
+| `data/`, `.venv/`, `__pycache__/` | Local runtime | **no** (gitignored) |
 
 **App today:** list/create/seed + get/update/filter APIs work. Detail edit form
 is still disabled (BL-06 implement demo).

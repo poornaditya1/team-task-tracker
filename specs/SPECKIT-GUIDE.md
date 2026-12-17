@@ -14,6 +14,8 @@ Related files in this project:
 | [`backlog/`](./backlog/) | One story MD per backlog item |
 | `00N-feature-name/` | Spec Kit feature folders (spec, plan, tasks, …) |
 | [`.specify/memory/constitution.md`](../.specify/memory/constitution.md) | Project-wide principles |
+| [`../app/`](../app/) | Application code at **repo root** (not under `.specify/`) |
+| `../data/`, `../.venv/` | Local DB + venv at **repo root** (gitignored) |
 
 ---
 

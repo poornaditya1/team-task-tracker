@@ -16,9 +16,28 @@ Additional quality gates can be introduced when needed:
 
 The constitution defines project-wide principles and constraints.
 
-## 2. Repository Documentation Model
+## 2. Repository layout (read this first)
 
-### BACKLOG.md
+The application is **not** inside `.specify/`.
+
+```text
+repo root
+├── app/                 # application code
+├── tests/               # tests
+├── data/                # local SQLite (gitignored)
+├── .venv/               # virtualenv (gitignored)
+├── specs/               # backlog + feature Spec Kit artifacts
+│   ├── BACKLOG.md
+│   ├── backlog/         # one story MD each
+│   └── 00N-feature/     # spec.md, plan.md, tasks.md, …
+└── .specify/            # Spec Kit tooling only (templates, scripts, constitution)
+```
+
+For command details in this repo, also see `specs/SPECKIT-GUIDE.md`.
+
+## 3. Repository Documentation Model
+
+### specs/BACKLOG.md
 
 Provides a consolidated view of all planned, in-progress, and completed features.
 
@@ -31,13 +50,13 @@ It should contain:
 - Current status.
 - Reference to the individual story.
 
-### backlog/
+### specs/backlog/
 
 Contains one Markdown file per backlog item.
 
 Example:
 
-    backlog/
+    specs/backlog/
         BL-01-user-authentication.md
         BL-02-document-management.md
         BL-03-reporting-dashboard.md
@@ -67,10 +86,11 @@ Examples:
 - Documentation expectations.
 
 Keep this document focused on enduring project-wide principles.
+This file is Spec Kit project metadata — not application source.
 
-### Feature directories
+### Feature directories (`specs/00N-.../`)
 
-Each feature has its own numbered directory.
+Each feature has its own numbered directory under `specs/` (sibling of `app/`, not under `.specify/`).
 
 Example:
 
@@ -83,7 +103,7 @@ Example:
 
 The directory should contain the complete specification and implementation documentation for that feature.
 
-## 3. Spec Kit Commands
+## 4. Spec Kit Commands
 
 Use the native commands installed for the configured coding agent.
 
@@ -101,7 +121,7 @@ Use the native commands installed for the configured coding agent.
 
 The exact command syntax depends on the installed agent integration. In this repository, use the Cursor command syntax supported by the local installation.
 
-## 4. Standard Feature Workflow
+## 5. Standard Feature Workflow
 
 ### Step 1: Specify
 
@@ -194,7 +214,7 @@ Convergence may append missing tasks to the task list. It does not automatically
 
 Complete the additional work and run convergence again.
 
-## 5. Active Feature Selection
+## 6. Active Feature Selection
 
 Before executing feature-specific commands, inspect:
 
@@ -207,7 +227,7 @@ Do not assume the current Git branch determines the active feature.
 
 Confirm the feature directory before changing feature artifacts.
 
-## 6. When to Update Which Artifact
+## 7. When to Update Which Artifact
 
 | Situation | Update |
 |---|---|
@@ -222,7 +242,7 @@ Confirm the feature directory before changing feature artifacts.
 | Backlog status change | `BACKLOG.md` and story file |
 | Implementation defect | Source code and tests, plus tasks if additional work is required |
 
-## 7. Keeping Documentation Updated During Development
+## 8. Keeping Documentation Updated During Development
 
 Documentation should not be treated as a one-time activity before coding.
 
@@ -268,7 +288,7 @@ Do not change the specification to match the defect.
 
 Fix the implementation, add appropriate tests, and run convergence.
 
-## 8. Convergence Strategy
+## 9. Convergence Strategy
 
 Convergence is an important quality gate.
 
@@ -292,7 +312,7 @@ Do not treat convergence as a substitute for testing.
 
 Do not delete or renumber tasks simply to make the task list appear complete.
 
-## 9. Backlog Synchronization
+## 10. Backlog Synchronization
 
 Every feature should have a unique backlog ID.
 
@@ -307,7 +327,7 @@ When a feature moves from planned to in progress, update both locations.
 
 When a feature is complete, update both locations only after implementation, testing, and convergence have been reviewed.
 
-## 10. Practical Working Rules
+## 11. Practical Working Rules
 
 - Work on one feature at a time unless explicitly instructed otherwise.
 - Run one Spec Kit command per Agent turn.
@@ -322,7 +342,7 @@ When a feature is complete, update both locations only after implementation, tes
 - Keep the backlog synchronized.
 - Document unresolved assumptions.
 
-## 11. Official References
+## 12. Official References
 
 - Spec Kit Quickstart: https://github.github.com/spec-kit/quickstart
 - Spec Kit Agentic SDD Reference: https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md
