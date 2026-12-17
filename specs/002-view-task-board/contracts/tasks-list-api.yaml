@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info:
+  title: Team Task Tracker — List Tasks (BL-02)
+  version: 0.1.0
+paths:
+  /api/tasks:
+    get:
+      summary: List tasks
+      responses:
+        "200":
+          description: Array of tasks
+  /:
+    get:
+      summary: HTML board
+      responses:
+        "200":
+          description: Board HTML

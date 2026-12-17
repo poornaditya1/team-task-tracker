@@ -1,0 +1,19 @@
+openapi: 3.0.3
+info:
+  title: Team Task Tracker — Health (BL-01)
+  version: 0.1.0
+paths:
+  /api/health:
+    get:
+      summary: Liveness check
+      responses:
+        "200":
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok

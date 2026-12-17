@@ -1,194 +1,173 @@
-# Team Task Tracker — Spec Kit Workshop Repo
+# Team Task Tracker — Spec Kit Demo (Half-Built)
 
-Prepared local repository for facilitating the Spec Kit workshop described in
-`../speckit-workshop-guide.md`.
+Half-built app for showing a team how Spec Kit works in Cursor: maintain a
+backlog, keep full artifacts for completed items, and pull the next open item
+through specify → plan → tasks → implement → converge.
 
-This project is intentionally **mid-implementation**:
+## Backlog at a glance
 
-- Spec Kit scaffolding + Cursor skills are installed
-- Constitution, spec, plan, tasks, and contracts exist
-- List / create / seed / API filter paths work
-- Edit UI, filter UX polish, and a few checklist/test items remain open
+Source of truth: [`specs/BACKLOG.md`](./specs/BACKLOG.md)
 
-Use it to demonstrate Spec-Driven Development without building everything live.
+| | Count | Spec Kit artifacts |
+|---|---|---|
+| **Completed** | 5 (`BL-01` … `BL-05`) | Full folders: `spec.md`, `plan.md`, `tasks.md`, `data-model.md`, `contracts/`, `checklists/`, … |
+| **Open** | 5 (`BL-06` … `BL-10`) | Listed in backlog only — create the feature folder with `/speckit-specify` |
+
+```text
+specs/
+├── BACKLOG.md                          ← maintain all 10 items here
+├── 001-project-foundation/             ← BL-01 done
+├── 002-view-task-board/                ← BL-02 done
+├── 003-create-task/                    ← BL-03 done
+├── 004-seed-and-persist/               ← BL-04 done
+└── 005-task-retrieve-update-api/       ← BL-05 done
+# BL-06…BL-10: no folders yet (demo starting the next item)
+```
+
+**App today:** list/create/seed + get/update/filter **APIs** work. Edit UI,
+filter UX polish, empty-state differentiation, search, and CSV export are still
+open backlog items.
 
 ---
 
-## 1. Prerequisites (one-time on the machine)
-
-```bash
-python3 --version   # 3.11+
-git --version
-uv --version
-```
-
-Install tools if needed:
-
-```bash
-# uv: https://docs.astral.sh/uv/
-uv tool install specify-cli
-specify version
-specify check
-```
-
-This repo was initialized with:
-
-```bash
-specify init team-task-tracker --integration cursor-agent --non-interactive --ignore-agent-tools
-```
-
-Do **not** run `specify init` again inside this folder.
-
----
-
-## 2. Open the project in Cursor
+## Quick start
 
 ```bash
 cd /Users/poornadityamishra/Documents/Work/speckit-workshop/team-task-tracker
-```
-
-Open this directory as the Cursor workspace root so Spec Kit skills under
-`.cursor/skills/` are available as `/speckit-...` commands.
-
-Confirm:
-
-```bash
-specify version
-specify check
-ls .cursor/skills
-ls specs/001-team-task-tracker
-```
-
----
-
-## 3. Install app dependencies and run
-
-```bash
-python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Run the app:
-
-```bash
 uvicorn app.main:app --reload --port 8000
 ```
 
 - UI: http://127.0.0.1:8000/
 - API docs: http://127.0.0.1:8000/docs
-- Health: http://127.0.0.1:8000/api/health
+- Tests: `pytest -q`
 
-Run tests (separate terminal, venv activated):
+Open this folder as the Cursor workspace root so `/speckit-...` skills load.
 
-```bash
-pytest -q
-```
+> Spec Kit commands are typed in **Cursor Agent chat**, not the terminal.
 
 ---
 
-## 4. Spec Kit commands — what to run and when
+## Spec Kit commands that update spec / backlog artifacts
 
-Commands are invoked **in Cursor Agent chat**, not in the terminal.
-Spelling for Cursor: `/speckit-...`
+Run **one command per turn**, then review the files with the team.
 
-| When | Command | Why / what to inspect |
+| Command | Updates | Use when |
 |---|---|---|
-| Project start (already done here) | `/speckit-constitution` | Creates `.specify/memory/constitution.md` |
-| After constitution | `/speckit-specify` | Creates `specs/.../spec.md` (what/why only) |
-| After specify, before plan | `/speckit-clarify` | Resolve ambiguity; updates `spec.md` |
-| After clarifications | `/speckit-plan` | Creates `plan.md`, `data-model.md`, `contracts/`, `quickstart.md` |
-| After plan (quality gate) | `/speckit-checklist` | Requirements-quality checklist under `checklists/` |
-| After plan/checklist | `/speckit-tasks` | Creates dependency-ordered `tasks.md` |
-| After tasks, before coding | `/speckit-analyze` | Read-only consistency report |
-| After analysis looks good | `/speckit-implement` | Executes unchecked tasks; updates code + checkboxes |
-| After an implement pass | `/speckit-converge` | Compares code vs artifacts; may append tasks |
-| If converge adds work | `/speckit-implement` again, then `/speckit-converge` | Repeat until converged |
+| `/speckit-constitution` | `.specify/memory/constitution.md` | Project principles change |
+| `/speckit-specify` | new/updated `specs/00N-.../spec.md` | Pull an open backlog item into a feature |
+| `/speckit-clarify` | `spec.md` | Resolve ambiguity before planning |
+| `/speckit-plan` | `plan.md`, `research.md`, `data-model.md`, `quickstart.md`, `contracts/` | Technical design |
+| `/speckit-checklist` | `checklists/*.md` | Requirements-quality review |
+| `/speckit-tasks` | `tasks.md` | Work breakdown |
+| `/speckit-analyze` | report (read-only; fix owning artifacts) | Consistency check |
+| `/speckit-implement` | code + checkboxes in `tasks.md` | Execute open tasks |
+| `/speckit-converge` | may append to `tasks.md` | Compare code vs artifacts |
 
-### Suggested live demo order with this prepared repo
+Also manually update [`specs/BACKLOG.md`](./specs/BACKLOG.md) when an item moves
+`open` → `done` (status + link to its `specs/00N-.../` folder).
 
-1. **Show artifacts already present** (constitution → spec → plan → tasks).
-2. Open `tasks.md` and point out checked vs unchecked items.
-3. Run the app and demonstrate working create/list/seed behavior.
-4. Continue remaining work with:
+### Demo: start the next open backlog item (BL-06)
+
+```text
+/speckit-specify
+Start backlog item BL-06 from specs/BACKLOG.md.
+
+Build Edit Task Details UI for Team Task Tracker.
+Users must open a task and edit title, description, assignee, priority, and status.
+Reuse existing PUT /api/tasks/{id} from BL-05.
+No authentication, no delete, no new external services.
+
+Write user stories, requirements, and acceptance criteria only (no tech stack).
+```
+
+Then, in order:
+
+```text
+/speckit-clarify
+Focus on edit validation, status changes, and cancel/save UX. Ask before assuming. Update spec.md with answers.
+```
+
+```text
+/speckit-plan
+Plan BL-06 using FastAPI + Jinja (existing stack). Wire the disabled detail form to PUT /api/tasks/{id}. No new services.
+```
+
+```text
+/speckit-checklist
+Create a requirements-quality checklist for BL-06 edit UI behavior.
+```
+
+```text
+/speckit-tasks
+Generate tasks for BL-06 from the approved spec and plan. Keep tasks small and ordered.
+```
+
+```text
+/speckit-analyze
+Check BL-06 spec, plan, and tasks for gaps or conflicts with BL-05 API behavior.
+```
 
 ```text
 /speckit-implement
-Continue only the unchecked tasks in specs/001-team-task-tracker/tasks.md.
-Start with T025–T027 (edit UI) and T031–T032 (filter UX). Follow the constitution,
-spec, and plan. Do not expand scope. Run pytest and report results.
+Implement unchecked BL-06 tasks only. Run pytest -q. Do not start BL-07+.
 ```
-
-5. Then:
 
 ```text
 /speckit-converge
-Compare the implementation against spec.md, plan.md, and tasks.md.
-If gaps remain, append concrete tasks to tasks.md and summarize evidence.
+Compare BL-06 implementation to its spec/plan/tasks. Append remaining tasks if needed.
 ```
 
-### Full workflow prompts (for a clean/from-scratch branch)
+Finally: mark `BL-06` as **done** in `specs/BACKLOG.md` and link the new folder.
 
-If you reset to a clean Spec Kit scaffold for a longer session, use the prompts
-from `../speckit-workshop-guide.md` sections 6.1–6.10 in order. Do **one**
-command per turn; inspect files before moving on.
+### Demo: update an already-completed item’s artifacts
 
----
-
-## 5. What is already complete vs still open
-
-### Complete (demo these)
-
-- Constitution principles
-- Clarified feature specification
-- Technical plan, data model, API contract, quickstart
-- Sample analysis report
-- Working FastAPI app with SQLite seed data
-- `GET/POST /api/tasks`, `GET/PUT /api/tasks/{id}`, `GET /api/members`, health
-- Board UI list + create form
-- Automated tests for health, seed-once, create/validation, get/update, filters
-
-### Intentionally open (use for implement/converge)
-
-See unchecked boxes in `specs/001-team-task-tracker/tasks.md`, especially:
-
-- T021 — richer create-form error UX
-- T025–T027 — editable task detail page wiring
-- T031–T032 — filter control polish / empty-state distinction
-- T037–T040 — polish, final validation, converge
-
-Checklist also has a few unchecked reviewer items on purpose.
-
----
-
-## 6. Repository map
+Example — refine BL-02 board requirements:
 
 ```text
-team-task-tracker/
-├── .cursor/skills/          # Cursor Spec Kit skills (/speckit-*)
-├── .specify/                # Spec Kit memory, templates, scripts
-├── specs/001-team-task-tracker/
-│   ├── spec.md
-│   ├── plan.md
-│   ├── tasks.md             # mixed [x]/[ ] for workshop
-│   ├── research.md
-│   ├── data-model.md
-│   ├── quickstart.md
-│   ├── analysis.md
-│   ├── contracts/
-│   └── checklists/
-├── app/                     # FastAPI + Jinja UI
-├── tests/
-├── requirements.txt
-└── README.md
+/speckit-specify
+Update specs/002-view-task-board/spec.md.
+Add a requirement that the board list shows updated_at for each task.
+Keep scope otherwise unchanged. Do not choose tech stack here.
+```
+
+```text
+/speckit-plan
+Update specs/002-view-task-board plan/data-model/contracts for board updated_at display.
+```
+
+```text
+/speckit-tasks
+Refresh specs/002-view-task-board/tasks.md. Keep completed tasks checked; add open tasks for updated_at UI.
 ```
 
 ---
 
-## 7. Facilitator tips
+## Suggested team walkthrough
 
-- Keep a clean initialized copy/branch if you want to demo `specify init` live.
-- Keep this prepared repo for the implementation/fallback segment.
-- Never claim prepared code was generated live.
-- Review every generated artifact; Spec Kit structures work, humans decide.
-- Official docs: https://github.github.com/spec-kit/quickstart
+1. Open `specs/BACKLOG.md` — 10 items, 5 done / 5 open.
+2. Open any done folder (e.g. `003-create-task/`) — show `spec.md` → `plan.md` → `tasks.md`.
+3. Run the app — show working create/list; open a task and show edit still blocked (BL-06).
+4. Run `/speckit-specify` for BL-06 — watch a new feature folder appear.
+5. Continue clarify → plan → tasks → implement → converge.
+6. Update `BACKLOG.md` status.
+
+**Teaching rule:** change intent with Spec Kit commands (and the backlog) before asking the agent to “just code.”
+
+---
+
+## Completed feature folders (each has full details)
+
+| Backlog | Folder | What shipped in the half-built app |
+|---|---|---|
+| BL-01 | `specs/001-project-foundation/` | App shell, health, deps, tests harness |
+| BL-02 | `specs/002-view-task-board/` | Board list UI + `GET /api/tasks` |
+| BL-03 | `specs/003-create-task/` | Create form + `POST /api/tasks` validation |
+| BL-04 | `specs/004-seed-and-persist/` | SQLite + seed-once sample data |
+| BL-05 | `specs/005-task-retrieve-update-api/` | `GET/PUT` by id + API filters |
+
+Each completed folder includes: `spec.md`, `plan.md`, `tasks.md`, `research.md`,
+`data-model.md`, `quickstart.md`, `contracts/`, `checklists/`.
+
+Facilitator guide: `../speckit-workshop-guide.md`  
+Docs: https://github.github.com/spec-kit/quickstart

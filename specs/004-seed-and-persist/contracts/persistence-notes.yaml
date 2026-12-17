@@ -1,0 +1,8 @@
+openapi: 3.0.3
+info:
+  title: Team Task Tracker — Persistence Notes (BL-04)
+  version: 0.1.0
+  description: >
+    No new HTTP endpoints. Persistence is a startup concern.
+    Related read/write endpoints are owned by BL-02, BL-03, and BL-05.
+paths: {}

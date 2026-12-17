@@ -25,11 +25,12 @@
   <p>{{ task.description or "No description provided." }}</p>
 
   <div class="workshop-banner">
-    <h3>Open workshop work (T025–T027)</h3>
+    <h3>Open backlog item: BL-06</h3>
     <p>
       Edit form wiring is intentionally incomplete. API update exists at
-      <code>PUT /api/tasks/{{ task.id }}</code>. Use
-      <code>/speckit-implement</code> to finish the editable form and status controls.
+      <code>PUT /api/tasks/{{ task.id }}</code> (BL-05 done). Pull
+      <strong>BL-06</strong> from <code>specs/BACKLOG.md</code> with
+      <code>/speckit-specify</code>, then plan → tasks → implement.
     </p>
     {% if not edit_ready %}
     <form class="stack" aria-disabled="true">

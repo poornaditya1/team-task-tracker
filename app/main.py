@@ -76,9 +76,10 @@ def board(
             "filters_active": filters_active,
             # Workshop note: filter UI and edit UX are intentionally incomplete.
             "workshop_open_items": [
-                "Edit detail page (T025–T027)",
-                "Filter controls polish (T031–T032)",
-                "Inline create error UX (T021)",
+                "BL-06 Edit task details UI",
+                "BL-07 Filter board UI",
+                "BL-08 Distinct empty states",
+                "BL-09 Search · BL-10 CSV export",
             ],
         },
     )

@@ -1,0 +1,55 @@
+openapi: 3.0.3
+info:
+  title: Team Task Tracker — Retrieve/Update/Filter (BL-05)
+  version: 0.1.0
+paths:
+  /api/tasks/{task_id}:
+    get:
+      summary: Get task
+      parameters:
+        - in: path
+          name: task_id
+          required: true
+          schema: { type: integer }
+      responses:
+        "200": { description: Found }
+        "404": { description: Not found }
+    put:
+      summary: Update task
+      parameters:
+        - in: path
+          name: task_id
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title, assignee, priority, status]
+              properties:
+                title: { type: string, minLength: 1 }
+                description: { type: string }
+                assignee: { type: string }
+                priority: { type: string, enum: [low, medium, high] }
+                status: { type: string, enum: [todo, in_progress, in_review, done] }
+      responses:
+        "200": { description: Updated }
+        "404": { description: Not found }
+        "422": { description: Validation error }
+  /api/tasks:
+    get:
+      summary: List/filter tasks
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string }
+        - in: query
+          name: assignee
+          schema: { type: string }
+        - in: query
+          name: priority
+          schema: { type: string }
+      responses:
+        "200": { description: Matching tasks }
