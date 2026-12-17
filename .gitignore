@@ -11,6 +11,10 @@ __pycache__/
 data/
 *.db
 
+# Spec Kit local machine state
+.spec-context.json
+**/.spec-context.json
+
 # Secrets / editor noise
 .DS_Store
 .env
